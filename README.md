@@ -1,15 +1,17 @@
 # React + Vite
 
-A minimal, high-performance setup for building modern React applications with Vite, HMR (Hot Module Replacement), and ESLint best practices.
+A minimal, high-performance setup for building modern React applications with Vite, HMR (Hot Module Replacement), ESLint best practices, and **GSAP for advanced animations and smooth scrolling**.
 
 ## 📋 Overview
 
-This template provides a streamlined development environment with all the essentials for building production-ready React applications. It leverages Vite's lightning-fast build tooling and module resolution to deliver an exceptional developer experience.
+This template provides a streamlined development environment with all the essentials for building production-ready React applications. It leverages Vite's lightning-fast build tooling and module replacement, combined with GSAP for creating sophisticated animations and smooth scrolling experiences.
 
 ## ✨ Features
 
 - **⚡ Lightning-Fast Development** - Powered by Vite's instant HMR
 - **🎨 Modern React Setup** - React 18+ with optimized tooling
+- **✨ Advanced Animations** - GSAP integration for smooth, performant animations
+- **🎯 Smooth Scrolling** - Built-in scroll animations and transitions
 - **🔍 Code Quality** - Pre-configured ESLint with best practices
 - **🚀 Optimized Builds** - Fast, optimized production builds
 - **📦 Minimal Dependencies** - Keep your project lean and maintainable
@@ -58,6 +60,100 @@ npm run preview
 # or
 yarn preview
 ```
+
+## ✨ GSAP Integration
+
+This project includes **GSAP (GreenSock Animation Platform)** for creating professional-grade animations and smooth scrolling effects.
+
+### Installation
+
+GSAP is included as a dependency. If you need to install it manually:
+
+```bash
+npm install gsap
+```
+
+### Basic Usage
+
+#### Smooth Scroll
+
+```javascript
+import { gsap } from 'gsap';
+import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
+
+gsap.registerPlugin(ScrollToPlugin);
+
+// Smooth scroll to element
+gsap.to(window, { duration: 1, scrollTo: '#target-element' });
+```
+
+#### Element Animations
+
+```javascript
+import gsap from 'gsap';
+
+// Fade in animation
+gsap.to('.element', { duration: 1, opacity: 1, ease: 'power2.out' });
+
+// Scale and rotate animation
+gsap.to('.box', { 
+  duration: 1, 
+  scale: 1.2, 
+  rotation: 360,
+  ease: 'back.out'
+});
+```
+
+#### Timeline Animations
+
+```javascript
+import gsap from 'gsap';
+
+const tl = gsap.timeline();
+
+tl.to('.element1', { duration: 1, x: 100 })
+  .to('.element2', { duration: 1, opacity: 1 }, 0.5)
+  .to('.element3', { duration: 1, scale: 1.5 });
+```
+
+#### ScrollTrigger for Scroll-Based Animations
+
+```javascript
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
+
+gsap.to('.element', {
+  scrollTrigger: {
+    trigger: '.element',
+    start: 'top center',
+    end: 'bottom center',
+    scrub: 1, // smooth scrubbing
+  },
+  duration: 3,
+  x: 500,
+  rotation: 360
+});
+```
+
+### Common Easing Functions
+
+```javascript
+// Power easing
+ease: 'power1.inOut' // power1, power2, power3, power4
+ease: 'back.out'
+ease: 'elastic.out'
+ease: 'bounce.out'
+ease: 'circ.inOut'
+```
+
+### Resources
+
+- [GSAP Official Documentation](https://gsap.com/docs)
+- [GSAP Getting Started Guide](https://gsap.com/get-started)
+- [ScrollTrigger Plugin](https://gsap.com/docs/v3/Plugins/ScrollTrigger)
+- [GSAP Easing Visualizer](https://gsap.com/docs/v3/Eases)
 
 ## 📦 Official Plugins
 
@@ -155,6 +251,7 @@ K72/
 
 - [Vite Documentation](https://vitejs.dev/)
 - [React Documentation](https://react.dev/)
+- [GSAP Documentation](https://gsap.com/docs)
 - [Babel Documentation](https://babeljs.io/)
 - [SWC Documentation](https://swc.rs/)
 - [ESLint Documentation](https://eslint.org/)
